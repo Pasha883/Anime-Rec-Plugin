@@ -1,0 +1,8 @@
+# Local files
+.env
+.env.*
+*.log
+*.crx
+*.pem
+*.zip
+node_modules/

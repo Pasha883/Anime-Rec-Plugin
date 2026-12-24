@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "name": "Akane · AnimeLib, MangaLib и RanobeLib (локальная версия)",
+  "version": "0.12.9",
+  "version_name": "0.12.9",
+  "description": "Рекомендации аниме, манги и ранобэ по вашей библиотеке. Требуется локальный сервер AKANE.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Akane — рекомендации (настройки в шестерёнке на блоке)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "host_permissions": [
+    "*://*.animelib.org/*",
+    "*://animelib.org/*",
+    "*://*.animelib.me/*",
+    "*://animelib.me/*",
+    "*://*.mangalib.org/*",
+    "*://mangalib.org/*",
+    "*://*.mangalib.me/*",
+    "*://mangalib.me/*",
+    "*://*.ranobelib.org/*",
+    "*://ranobelib.org/*",
+    "*://*.ranobelib.me/*",
+    "*://ranobelib.me/*",
+    "*://*.anilib.me/*",
+    "*://anilib.me/*",
+    "https://api.cdnlibs.org/*",
+    "https://hapi.hentaicdn.org/*",
+    "http://127.0.0.1:8002/*"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "icons/icon48.png"
+      ],
+      "matches": [
+        "*://*.animelib.org/*",
+        "*://animelib.org/*",
+        "*://*.animelib.me/*",
+        "*://animelib.me/*",
+        "*://*.mangalib.org/*",
+        "*://mangalib.org/*",
+        "*://*.mangalib.me/*",
+        "*://mangalib.me/*",
+        "*://*.ranobelib.org/*",
+        "*://ranobelib.org/*",
+        "*://*.ranobelib.me/*",
+        "*://ranobelib.me/*",
+        "*://*.anilib.me/*",
+        "*://anilib.me/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.animelib.org/*",
+        "*://animelib.org/*",
+        "*://*.animelib.me/*",
+        "*://animelib.me/*",
+        "*://*.mangalib.org/*",
+        "*://mangalib.org/*",
+        "*://*.mangalib.me/*",
+        "*://mangalib.me/*",
+        "*://*.ranobelib.org/*",
+        "*://ranobelib.org/*",
+        "*://*.ranobelib.me/*",
+        "*://ranobelib.me/*",
+        "*://*.anilib.me/*",
+        "*://anilib.me/*"
+      ],
+      "js": [
+        "settings.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
